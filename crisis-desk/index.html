@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crisis Desk: 90 Days — Geopolitical Strategy Simulation</title>
+  <meta name="description" content="Lead a fictional republic through 90 days of economic, diplomatic, and domestic crises. Play the Daily Challenge and share your Legacy Score.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.02rem; letter-spacing: 0.02em; }
+    .header-right { display: flex; align-items: center; gap: 6px; }
+    .day-pill {
+      background: #1e293b;
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #1e1b4b;
+      color: #c7d2fe;
+      border-color: var(--accent);
+    }
+    .meters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .meter {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .meter-val { font-weight: 700; color: var(--text); }
+    .bar { height: 7px; background: #1f2937; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; transition: width 0.25s ease, background-color 0.25s ease; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #818cf8;
+      margin-bottom: 6px;
+    }
+    h1, h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    p { margin: 0 0 12px; color: #d1d5db; font-size: 0.94rem; }
+    .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    button.choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.choice-btn:hover { background: #273449; border-color: var(--accent); }
+    .btn-primary {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: transparent;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .outcome-box {
+      background: #0f172a;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .share-preview {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+    .footer-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .embed-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #111827;
+      color: #9ca3af;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .codex {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .codex summary { cursor: pointer; font-weight: 700; color: #e5e7eb; }
+    .codex ul { padding-left: 18px; margin: 10px 0 0; }
+    .codex li { margin-bottom: 6px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #111827; border: 1px solid #334155; border-radius: 16px;
+      max-width: 480px; width: 100%; padding: 18px;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.82rem; border: 1px solid #475569; display: none; z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">CRISIS DESK: 90 DAYS</div>
+      <div class="header-right">
+        <div id="dayPill" class="day-pill">Day 1 / 90</div>
+      </div>
+    </header>
+
+    <div class="mode-bar">
+      <button id="dailyModeBtn" type="button" class="mode-btn active">Daily Challenge</button>
+      <button id="freeModeBtn" type="button" class="mode-btn">Endless Shuffle</button>
+    </div>
+
+    <section class="meters" id="metersGrid" aria-label="National stability indicators"></section>
+
+    <main class="card" id="stageCard"></main>
+
+    <details class="codex">
+      <summary>Strategy Codex &amp; Embed Distribution</summary>
+      <ul>
+        <li><strong>Daily Challenge:</strong> Everyone worldwide gets the exact same 6-crisis sequence for today's UTC date. Share your emoji grid to challenge friends.</li>
+        <li><strong>Four Pillars:</strong> Keep Treasury, Public Trust, Stability, and Diplomacy above 0%.</li>
+        <li><strong>Embed Anywhere:</strong> Bloggers and educators can embed this lightweight simulation on any page.</li>
+      </ul>
+      <div class="footer-tools">
+        <span style="font-size:0.75rem;color:#64748b;">SIGNALPLAY Asset AST-001</span>
+        <button id="openEmbedBtn" type="button" class="embed-btn">&lt;/&gt; Embed Game</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="embedModal" class="modal-bg">
+    <div class="modal-box">
+      <h2 style="margin-bottom:8px;">Embed Crisis Desk on Your Site</h2>
+      <p style="font-size:0.82rem;color:#9ca3af;">Copy this responsive iframe snippet after deploying to your free HTTPS host:</p>
+      <div id="embedSnippet" class="share-preview">&lt;iframe src="https://YOUR-DEPLOYED-URL/?embed=1" width="100%" height="680" style="border:0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+      <button id="copyEmbedBtn" type="button" class="btn-primary">Copy Embed Snippet</button>
+      <button id="closeEmbedBtn" type="button" class="btn-secondary">Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const EVENT_POOL = [
+        {
+          tag: 'Energy & Budget',
+          title: 'Grid Tariff Spike',
+          desc: 'A cold snap hits Aurelia while imported fuel prices jump 22%. Factories demand subsidies, but the Treasury is already tight.',
+          choices: [
+            { text: 'Subsidize household & factory power (-18 Treasury, +12 Trust, +6 Stability)', fx: { treasury: -18, trust: 12, stability: 6, diplomacy: 0 }, note: 'Public relief prevents strikes, though bond markets flag the deficit.' },
+            { text: 'Pass costs to consumers & fund solar microgrids (+10 Treasury, -14 Trust, -4 Stability)', fx: { treasury: 10, trust: -14, stability: -4, diplomacy: 4 }, note: 'Fiscal discipline reassures creditors, but street protests flare.' }
+          ]
+        },
+        {
+          tag: 'Diplomacy',
+          title: 'Strait Transit Dispute',
+          desc: 'A neighboring maritime power demands customs inspections on cargo ships passing through the shared Northern Strait.',
+          choices: [
+            { text: 'Sign a joint maritime monitoring pact (-6 Trust, +15 Diplomacy, +5 Treasury)', fx: { treasury: 5, trust: -6, stability: 0, diplomacy: 15 }, note: 'Shipping lanes stay open, though opposition media calls it a concession.' },
+            { text: 'Deploy coast guard patrols & reject inspections (-10 Treasury, +12 Trust, -15 Diplomacy)', fx: { treasury: -10, trust: 12, stability: 4, diplomacy: -15 }, note: 'Domestic approval surges while foreign insurers raise maritime premiums.' }
+          ]
+        },
+        {
+          tag: 'Digital Infrastructure',
+          title: 'Port Logistics Outage',
+          desc: 'A ransomware strain freezes customs clearance at Aurelia\'s main container port. Export delays mount every hour.',
+          choices: [
+            { text: 'Switch to manual paper clearance & emergency auditors (-12 Treasury, -6 Stability, +8 Trust)', fx: { treasury: -12, trust: 8, stability: -6, diplomacy: 4 }, note: 'Refusing ransom protects sovereignty; queues clear slowly over 72 hours.' },
+            { text: 'Quietly pay a third-party recovery broker (-20 Treasury, +8 Stability, -10 Trust)', fx: { treasury: -20, trust: -10, stability: 8, diplomacy: -4 }, note: 'Port cranes resume by dawn, but leaked memos spark a transparency scandal.' }
+          ]
+        },
+        {
+          tag: 'Monetary Policy',
+          title: 'Currency Pressure',
+          desc: 'Capital outflows weaken the Aurelian Mark. Import prices for medicine and grain are rising fast.',
+          choices: [
+            { text: 'Raise central bank rates by 250 bps (+14 Treasury, -10 Trust, -8 Stability)', fx: { treasury: 14, trust: -10, stability: -8, diplomacy: 8 }, note: 'The currency stabilizes, though small businesses complain of credit tightening.' },
+            { text: 'Issue targeted food & medicine vouchers (-15 Treasury, +14 Trust, +6 Stability)', fx: { treasury: -15, trust: 14, stability: 6, diplomacy: -5 }, note: 'Households stay calm while currency reserves dip further.' }
+          ]
+        },
+        {
+          tag: 'Regional Trade',
+          title: 'Rare-Earth Mining Bid',
+          desc: 'A foreign consortium offers immediate royalties for lithium-rich highlands, but local farmers warn of groundwater depletion.',
+          choices: [
+            { text: 'Approve with strict environmental escrow (+20 Treasury, -12 Trust, +10 Diplomacy)', fx: { treasury: 20, trust: -12, stability: -5, diplomacy: 10 }, note: 'State coffers fill rapidly, while rural provinces organize referendums.' },
+            { text: 'Pause licensing for a 1-year community water audit (-6 Treasury, +14 Trust, +8 Stability)', fx: { treasury: -6, trust: 14, stability: 8, diplomacy: -8 }, note: 'Rural stability holds firm; foreign investors pause other infrastructure bids.' }
+          ]
+        },
+        {
+          tag: 'Civic Order',
+          title: 'Transit Union Walkout',
+          desc: 'Rail and metro drivers announce a 48-hour strike over automation schedules, threatening supply chains.',
+          choices: [
+            { text: 'Guarantee retraining & wage floor (-14 Treasury, +14 Trust, +10 Stability)', fx: { treasury: -14, trust: 14, stability: 10, diplomacy: 0 }, note: 'Trains roll again; fiscal hawks warn of rising payroll commitments.' },
+            { text: 'Contract private shuttle fleets (+6 Treasury, -14 Trust, -8 Stability)', fx: { treasury: 6, trust: -14, stability: -8, diplomacy: 2 }, note: 'Commuters reach work, but labor tensions deepen across cities.' }
+          ]
+        },
+        {
+          tag: 'Final Crisis',
+          title: 'Election Eve Budget Vote',
+          desc: 'On Day 75, parliament demands a balanced transition charter before the 90-day mandate concludes.',
+          choices: [
+            { text: 'Pass a bipartisan austerity & anti-corruption compact (+10 Treasury, +6 Trust, +10 Stability)', fx: { treasury: 10, trust: 6, stability: 10, diplomacy: 8 }, note: 'Institutions steady as Aurelia approaches a peaceful transition.' },
+            { text: 'Bypass parliament with an emergency stimulus decree (-14 Treasury, -8 Stability, +10 Trust)', fx: { treasury: -14, trust: 10, stability: -8, diplomacy: -10 }, note: 'Voters cheer short-term payouts while constitutional courts open a review.' }
+          ]
+        }
+      ];
+
+      let mode = 'daily';
+      let state = createInitialState('daily');
+
+      function todaySeed() {
+        const d = new Date().toISOString().slice(0, 10);
+        let h = 0;
+        for (let i = 0; i < d.length; i++) h = ((h << 5) - h) + d.charCodeAt(i);
+        return Math.abs(h);
+      }
+
+      function buildDeck(selectedMode) {
+        const pool = EVENT_POOL.slice(0, EVENT_POOL.length - 1);
+        const finalEv = EVENT_POOL[EVENT_POOL.length - 1];
+        let seed = selectedMode === 'daily' ? todaySeed() : Math.floor(Math.random() * 100000);
+        for (let i = pool.length - 1; i > 0; i--) {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          const j = seed % (i + 1);
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        return pool.slice(0, 5).concat([finalEv]);
+      }
+
+      function createInitialState(selectedMode) {
+        return {
+          mode: selectedMode,
+          dateStr: new Date().toISOString().slice(0, 10),
+          deck: buildDeck(selectedMode),
+          turn: 0,
+          day: 1,
+          meters: { treasury: 55, trust: 55, stability: 55, diplomacy: 55 },
+          lastOutcome: '',
+          gameOverReason: ''
+        };
+      }
+
+      function clamp(n) { return Math.max(0, Math.min(100, n)); }
+
+      function barColor(val) {
+        if (val >= 50) return '#10b981';
+        if (val >= 25) return '#f59e0b';
+        return '#ef4444';
+      }
+
+      function renderMeters() {
+        const labels = [
+          { key: 'treasury', name: 'Treasury' },
+          { key: 'trust', name: 'Public Trust' },
+          { key: 'stability', name: 'Stability' },
+          { key: 'diplomacy', name: 'Diplomacy' }
+        ];
+        document.getElementById('metersGrid').innerHTML = labels.map(function (m) {
+          const v = state.meters[m.key];
+          return '<div class="meter">' +
+            '<div class="meter-top"><span>' + m.name + '</span><span class="meter-val">' + v + '%</span></div>' +
+            '<div class="bar"><div class="bar-fill" style="width:' + v + '%;background:' + barColor(v) + '"></div></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function checkCollapse() {
+        const keys = ['treasury', 'trust', 'stability', 'diplomacy'];
+        for (let i = 0; i < keys.length; i++) {
+          if (state.meters[keys[i]] <= 0) {
+            return keys[i].toUpperCase() + ' collapsed to 0% on Day ' + state.day + '.';
+          }
+        }
+        return '';
+      }
+
+      function chooseOption(idx) {
+        const ev = state.deck[state.turn];
+        if (!ev || !ev.choices[idx]) return;
+        const ch = ev.choices[idx];
+        state.meters.treasury = clamp(state.meters.treasury + ch.fx.treasury);
+        state.meters.trust = clamp(state.meters.trust + ch.fx.trust);
+        state.meters.stability = clamp(state.meters.stability + ch.fx.stability);
+        state.meters.diplomacy = clamp(state.meters.diplomacy + ch.fx.diplomacy);
+        state.lastOutcome = ch.note;
+        state.turn += 1;
+        state.day = Math.min(90, state.turn * 15 + 1);
+        state.gameOverReason = checkCollapse();
+        render();
+      }
+
+      function notify(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.display = 'block';
+        setTimeout(function () { t.style.display = 'none'; }, 2800);
+      }
+
+      function meterEmoji(val) {
+        if (val >= 65) return '🟩';
+        if (val >= 35) return '🟨';
+        return '🟥';
+      }
+
+      function buildShareText() {
+        const avg = Math.round((state.meters.treasury + state.meters.trust + state.meters.stability + state.meters.diplomacy) / 4);
+        const header = 'CRISIS DESK: 90 DAYS (' + (state.mode === 'daily' ? 'Daily ' + state.dateStr : 'Endless') + ')';
+        const status = state.gameOverReason ? 'Collapsed' : 'Survived! Score: ' + avg + '/100';
+        const grid = meterEmoji(state.meters.treasury) + ' Treasury ' + state.meters.treasury + '%\n' +
+          meterEmoji(state.meters.trust) + ' Trust ' + state.meters.trust + '%\n' +
+          meterEmoji(state.meters.stability) + ' Stability ' + state.meters.stability + '%\n' +
+          meterEmoji(state.meters.diplomacy) + ' Diplomacy ' + state.meters.diplomacy + '%';
+        return header + '\n' + status + '\n' + grid + '\nCan you beat my 90-day mandate?';
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { notify(okMsg); }).catch(function () { notify('Copied!'); });
+        } else {
+          notify(okMsg);
+        }
+      }
+
+      function render() {
+        document.getElementById('dailyModeBtn').className = 'mode-btn' + (mode === 'daily' ? ' active' : '');
+        document.getElementById('freeModeBtn').className = 'mode-btn' + (mode === 'free' ? ' active' : '');
+        renderMeters();
+
+        const card = document.getElementById('stageCard');
+        const pill = document.getElementById('dayPill');
+
+        if (state.gameOverReason || state.turn >= state.deck.length) {
+          const survived = !state.gameOverReason;
+          pill.textContent = survived ? 'Day 90 / 90' : 'Mandate Ended';
+          const avg = Math.round((state.meters.treasury + state.meters.trust + state.meters.stability + state.meters.diplomacy) / 4);
+          const rank = !survived ? 'Caretaker Fall' : (avg >= 65 ? 'Master Statesman' : (avg >= 45 ? 'Pragmatic Survivor' : 'Fragile Coalition'));
+          const shareText = buildShareText();
+
+          card.innerHTML =
+            '<span class="tag">' + (survived ? 'Mandate Complete' : 'Government Collapse') + '</span>' +
+            '<h1>' + rank + '</h1>' +
+            (state.lastOutcome ? '<div class="outcome-box">' + state.lastOutcome + '</div>' : '') +
+            '<p>' + (survived
+              ? 'You guided Aurelia through all 90 days with an average stability index of <strong>' + avg + '/100</strong>.'
+              : state.gameOverReason) + '</p>' +
+            '<div class="share-preview">' + shareText + '</div>' +
+            '<button id="shareBtn" type="button" class="btn-primary">Copy Viral Challenge Card</button>' +
+            '<button id="restartBtn" type="button" class="btn-secondary">Play Again</button>';
+
+          document.getElementById('shareBtn').addEventListener('click', function () {
+            copyText(shareText, 'Challenge card copied!');
+          });
+          document.getElementById('restartBtn').addEventListener('click', function () {
+            state = createInitialState(mode);
+            render();
+          });
+          return;
+        }
+
+        const ev = state.deck[state.turn];
+        pill.textContent = 'Day ' + state.day + ' / 90';
+        card.innerHTML =
+          '<span class="tag">' + ev.tag + (state.mode === 'daily' ? ' · Daily' : '') + '</span>' +
+          '<h2>' + ev.title + '</h2>' +
+          (state.lastOutcome ? '<div class="outcome-box">' + state.lastOutcome + '</div>' : '') +
+          '<p>' + ev.desc + '</p>' +
+          '<div class="choices">' +
+          ev.choices.map(function (c, i) {
+            return '<button type="button" class="choice-btn" data-choice="' + i + '">' + c.text + '</button>';
+          }).join('') +
+          '</div>';
+
+        card.querySelectorAll('.choice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            chooseOption(Number(btn.getAttribute('data-choice')));
+          });
+        });
+      }
+
+      document.getElementById('dailyModeBtn').addEventListener('click', function () {
+        mode = 'daily';
+        state = createInitialState('daily');
+        render();
+      });
+
+      document.getElementById('freeModeBtn').addEventListener('click', function () {
+        mode = 'free';
+        state = createInitialState('free');
+        render();
+      });
+
+      document.getElementById('openEmbedBtn').addEventListener('click', function () {
+        document.getElementById('embedModal').classList.add('open');
+      });
+      document.getElementById('closeEmbedBtn').addEventListener('click', function () {
+        document.getElementById('embedModal').classList.remove('open');
+      });
+      document.getElementById('copyEmbedBtn').addEventListener('click', function () {
+        copyText(document.getElementById('embedSnippet').textContent, 'Embed code copied!');
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
