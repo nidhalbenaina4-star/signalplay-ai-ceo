@@ -3,8 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crisis Desk: 90 Days — Geopolitical Strategy Simulation</title>
-  <meta name="description" content="Lead a fictional republic through 90 days of economic, diplomatic, and domestic crises. Play the Daily Challenge and share your Legacy Score.">
+  <title>Crisis Desk: 90 Days — Geopolitical Strategy Simulation Game</title>
+  <meta name="description" content="Lead a fictional republic through 90 days of economic, diplomatic, and domestic crises. Free browser-based geopolitical decision game with daily challenges.">
+  <meta name="keywords" content="geopolitical strategy game, crisis management simulator, political strategy browser game, text based strategy game, daily challenge game">
+  <link rel="canonical" href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crisis Desk: 90 Days — Geopolitical Strategy Simulation">
+  <meta property="og:description" content="Balance Treasury, Public Trust, Stability, and Diplomacy across 90 volatile days. Test your executive leadership in today's daily challenge.">
+  <meta property="og:url" content="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/">
+  <meta property="og:site_name" content="SIGNALPLAY Tools">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1200&auto=format&fit=crop">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crisis Desk: 90 Days — Geopolitical Strategy Simulation">
+  <meta name="twitter:description" content="Balance 4 critical national pillars across 90 days. Can you survive the Daily Challenge?">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1200&auto=format&fit=crop">
+
+  <!-- Structured Data JSON-LD (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/#webapp",
+        "name": "Crisis Desk: 90 Days",
+        "url": "https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires HTML5 and JavaScript",
+        "genre": "Geopolitical Strategy Simulation",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "SIGNALPLAY",
+          "url": "https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you win Crisis Desk: 90 Days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To win Crisis Desk: 90 Days, you must maintain all four national indicators (Treasury, Public Trust, Stability, and Diplomacy) above 0% across all 90 days (6 critical decision stages). Keep your score balanced to earn top rank status."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Daily Challenge mode work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Daily Challenge mode uses a deterministic date-seeded generator. Every player worldwide faces the exact same sequence of crises for today's date, enabling fair head-to-head score sharing with friends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Crisis Desk free to embed on blogs or websites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Crisis Desk is fully responsive and free to embed on any blog, educational site, or newsletter via lightweight HTML iframe."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #0b1120;
@@ -36,8 +112,22 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 1.02rem; letter-spacing: 0.02em; }
+    .brand { font-weight: 800; font-size: 1.02rem; letter-spacing: 0.02em; display: flex; align-items: center; gap: 6px; }
     .header-right { display: flex; align-items: center; gap: 6px; }
+    .sound-toggle-btn {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sound-toggle-btn.active { color: #a5b4fc; border-color: var(--accent); }
     .day-pill {
       background: #1e293b;
       color: #a5b4fc;
@@ -121,6 +211,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
     button.choice-btn:hover { background: #273449; border-color: var(--accent); }
     .btn-primary {
@@ -192,31 +283,112 @@
       padding: 14px 16px;
       font-size: 0.84rem;
       color: var(--muted);
+      margin-bottom: 14px;
     }
     .codex summary { cursor: pointer; font-weight: 700; color: #e5e7eb; }
     .codex ul { padding-left: 18px; margin: 10px 0 0; }
     .codex li { margin-bottom: 6px; }
+
+    /* Clean Ad Container Placeholder */
+    .ad-slot-wrapper {
+      margin: 14px 0;
+      background: rgba(17, 24, 39, 0.4);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b5563;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Long-tail SEO & FAQ Section */
+    .seo-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: #9ca3af;
+    }
+    .seo-section h2 { color: #f3f4f6; font-size: 1.05rem; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .seo-section h3 { color: #e5e7eb; font-size: 0.94rem; margin: 14px 0 4px; }
+    .seo-section p { color: #9ca3af; font-size: 0.86rem; margin-bottom: 8px; }
+    .faq-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .faq-item { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px 14px; }
+    .faq-item h4 { margin: 0 0 4px; color: #cbd5e1; font-size: 0.88rem; font-weight: 700; }
+    .faq-item p { margin: 0; font-size: 0.82rem; color: #94a3b8; }
+
+    /* Sibling Tools Footer */
+    .sibling-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 24px;
+      text-align: center;
+    }
+    .sibling-footer h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 12px; }
+    .sibling-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .sibling-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .sibling-card:hover { border-color: var(--accent); transform: translateY(-1px); color: #fff; }
+
+    /* UX Modal Fixes */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
       background: #111827; border: 1px solid #334155; border-radius: 16px;
-      max-width: 480px; width: 100%; padding: 18px;
+      max-width: 480px; width: 100%; padding: 20px; position: relative;
     }
+    .modal-close-icon {
+      position: absolute; top: 14px; right: 14px; background: transparent; border: none;
+      color: #9ca3af; font-size: 1.2rem; cursor: pointer; padding: 4px; line-height: 1;
+    }
+    .modal-close-icon:hover { color: #fff; }
+
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 999px;
       font-size: 0.82rem; border: 1px solid #475569; display: none; z-index: 60;
     }
   </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JS4B6C039D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JS4B6C039D');
+</script>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">CRISIS DESK: 90 DAYS</div>
+      <div class="brand">
+        CRISIS DESK: 90 DAYS
+      </div>
       <div class="header-right">
+        <button id="soundToggle" type="button" class="sound-toggle-btn" title="Toggle Sound Feedback">
+          <span id="soundIcon">🔇</span> Audio
+        </button>
         <div id="dayPill" class="day-pill">Day 1 / 90</div>
       </div>
     </header>
@@ -230,25 +402,63 @@
 
     <main class="card" id="stageCard"></main>
 
+    <!-- Clean Ad Slot Container -->
+    <div class="ad-slot-wrapper">
+      <span>Advertisement Slot · SIGNALPLAY Network</span>
+    </div>
+
     <details class="codex">
       <summary>Strategy Codex &amp; Embed Distribution</summary>
       <ul>
-        <li><strong>Daily Challenge:</strong> Everyone worldwide gets the exact same 6-crisis sequence for today's UTC date. Share your emoji grid to challenge friends.</li>
+        <li><strong>Daily Challenge:</strong> Everyone worldwide gets the exact same crisis sequence for today's date. Share your emoji grid to challenge colleagues.</li>
         <li><strong>Four Pillars:</strong> Keep Treasury, Public Trust, Stability, and Diplomacy above 0%.</li>
-        <li><strong>Embed Anywhere:</strong> Bloggers and educators can embed this lightweight simulation on any page.</li>
+        <li><strong>Embed Anywhere:</strong> Bloggers, policy analysts, and educators can embed this interactive tool for free.</li>
       </ul>
       <div class="footer-tools">
         <span style="font-size:0.75rem;color:#64748b;">SIGNALPLAY Asset AST-001</span>
         <button id="openEmbedBtn" type="button" class="embed-btn">&lt;/&gt; Embed Game</button>
       </div>
     </details>
+
+    <!-- Long-Tail SEO Content Section -->
+    <section class="seo-section">
+      <h2>How It Works &amp; Geopolitical Crisis FAQ</h2>
+      <p><strong>Crisis Desk: 90 Days</strong> is a turn-based executive policy simulator designed to test long-term strategic balance under high-pressure economic, diplomatic, and civic events. As Head of State, every decision impacts four interconnected pillars: Treasury, Public Trust, National Stability, and Foreign Diplomacy.</p>
+
+      <h3>Key Strategy Rules</h3>
+      <p>1. <strong>Avoid Single-Pillar Collapse:</strong> If any indicator reaches 0%, your government collapses immediately regardless of your remaining days.</p>
+      <p>2. <strong>Evaluate Trade-offs:</strong> High-payout fiscal decrees often erode public trust or diplomatic leverage. Aim for sustainable concessions.</p>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>What makes Daily Challenge mode deterministic?</h4>
+          <p>Our algorithm seeds the daily sequence using today's UTC calendar date. Every player worldwide gets identical scenarios, creating a fair global playing field.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How is the final Legacy Score calculated?</h4>
+          <p>Upon completing Day 90, your final score is the arithmetic mean of all four stability meters. Surmounting all 6 stages with balanced metrics unlocks the Master Statesman rank.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sibling Tools Footer -->
+    <footer class="sibling-footer">
+      <h3>More Free SIGNALPLAY Tools</h3>
+      <div class="sibling-links">
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/hyperfocus-pulse/" class="sibling-card" target="_blank" rel="noopener">
+          ⚡ HyperFocus Pulse (ADHD Work &amp; Sprint Timer) ↗
+        </a>
+      </div>
+    </footer>
   </div>
 
-  <div id="embedModal" class="modal-bg">
+  <!-- Embed Modal with Improved Close UX -->
+  <div id="embedModal" class="modal-bg" role="dialog" aria-labelledby="embedModalTitle">
     <div class="modal-box">
-      <h2 style="margin-bottom:8px;">Embed Crisis Desk on Your Site</h2>
-      <p style="font-size:0.82rem;color:#9ca3af;">Copy this responsive iframe snippet after deploying to your free HTTPS host:</p>
-      <div id="embedSnippet" class="share-preview">&lt;iframe src="https://YOUR-DEPLOYED-URL/?embed=1" width="100%" height="680" style="border:0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+      <button id="closeEmbedIconBtn" type="button" class="modal-close-icon" aria-label="Close modal">&times;</button>
+      <h2 id="embedModalTitle" style="margin-bottom:8px;">Embed Crisis Desk on Your Site</h2>
+      <p style="font-size:0.82rem;color:#9ca3af;">Copy this responsive iframe snippet into your website or blog platform:</p>
+      <div id="embedSnippet" class="share-preview">&lt;iframe src="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/" width="100%" height="680" style="border:0;border-radius:12px;" loading="lazy" title="Crisis Desk Game"&gt;&lt;/iframe&gt;</div>
       <button id="copyEmbedBtn" type="button" class="btn-primary">Copy Embed Snippet</button>
       <button id="closeEmbedBtn" type="button" class="btn-secondary">Close</button>
     </div>
@@ -259,6 +469,46 @@
   <script>
     (function () {
       'use strict';
+
+      // Web Audio Synth Feedback
+      let soundEnabled = false;
+      let audioCtx = null;
+
+      function playAudioFeedback(type) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'click') {
+            osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+          } else if (type === 'win') {
+            osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+          } else if (type === 'fail') {
+            osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+          }
+        } catch (e) {}
+      }
 
       const EVENT_POOL = [
         {
@@ -398,6 +648,7 @@
       }
 
       function chooseOption(idx) {
+        playAudioFeedback('click');
         const ev = state.deck[state.turn];
         if (!ev || !ev.choices[idx]) return;
         const ch = ev.choices[idx];
@@ -409,6 +660,13 @@
         state.turn += 1;
         state.day = Math.min(90, state.turn * 15 + 1);
         state.gameOverReason = checkCollapse();
+
+        if (state.gameOverReason) {
+          playAudioFeedback('fail');
+        } else if (state.turn >= state.deck.length) {
+          playAudioFeedback('win');
+        }
+
         render();
       }
 
@@ -433,7 +691,7 @@
           meterEmoji(state.meters.trust) + ' Trust ' + state.meters.trust + '%\n' +
           meterEmoji(state.meters.stability) + ' Stability ' + state.meters.stability + '%\n' +
           meterEmoji(state.meters.diplomacy) + ' Diplomacy ' + state.meters.diplomacy + '%';
-        return header + '\n' + status + '\n' + grid + '\nCan you beat my 90-day mandate?';
+        return header + '\n' + status + '\n' + grid + '\nCan you beat my score? https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/';
       }
 
       function copyText(text, okMsg) {
@@ -471,9 +729,11 @@
             '<button id="restartBtn" type="button" class="btn-secondary">Play Again</button>';
 
           document.getElementById('shareBtn').addEventListener('click', function () {
-            copyText(shareText, 'Challenge card copied!');
+            playAudioFeedback('click');
+            copyText(shareText, 'Challenge card copied to clipboard!');
           });
           document.getElementById('restartBtn').addEventListener('click', function () {
+            playAudioFeedback('click');
             state = createInitialState(mode);
             render();
           });
@@ -500,25 +760,39 @@
         });
       }
 
+      // Audio Toggle Handler
+      document.getElementById('soundToggle').addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        this.className = 'sound-toggle-btn' + (soundEnabled ? ' active' : '');
+        document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) playAudioFeedback('click');
+      });
+
       document.getElementById('dailyModeBtn').addEventListener('click', function () {
+        playAudioFeedback('click');
         mode = 'daily';
         state = createInitialState('daily');
         render();
       });
 
       document.getElementById('freeModeBtn').addEventListener('click', function () {
+        playAudioFeedback('click');
         mode = 'free';
         state = createInitialState('free');
         render();
       });
 
-      document.getElementById('openEmbedBtn').addEventListener('click', function () {
-        document.getElementById('embedModal').classList.add('open');
-      });
-      document.getElementById('closeEmbedBtn').addEventListener('click', function () {
-        document.getElementById('embedModal').classList.remove('open');
-      });
+      // Modal UI handlers
+      const modal = document.getElementById('embedModal');
+      function openModal() { playAudioFeedback('click'); modal.classList.add('open'); }
+      function closeModal() { playAudioFeedback('click'); modal.classList.remove('open'); }
+
+      document.getElementById('openEmbedBtn').addEventListener('click', openModal);
+      document.getElementById('closeEmbedBtn').addEventListener('click', closeModal);
+      document.getElementById('closeEmbedIconBtn').addEventListener('click', closeModal);
+
       document.getElementById('copyEmbedBtn').addEventListener('click', function () {
+        playAudioFeedback('click');
         copyText(document.getElementById('embedSnippet').textContent, 'Embed code copied!');
       });
 
