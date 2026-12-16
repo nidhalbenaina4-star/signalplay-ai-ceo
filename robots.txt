@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/sitemap.xml
