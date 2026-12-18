@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HyperFocus Pulse - Neuro-Inclusive ADHD Focus Tool & Timer</title>
+  <title>HyperFocus Pulse - Neuro-Inclusive ADHD Focus Tool & Web App</title>
 
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="HyperFocus Pulse is a neuro-inclusive ADHD focus timer and task-breakdown tool with dynamic pink noise soundscapes and sensory grounding to overcome task paralysis.">
-  <meta name="keywords" content="ADHD focus timer, neuroinclusive timer, pink noise focus, task paralysis tool, sensory grounding 5-4-3-2-1, hyperfocus flow">
+  <!-- Upgraded SEO Meta Tags -->
+  <meta name="description" content="HyperFocus Pulse is a free neuro-inclusive ADHD focus timer and task breakdown web app featuring dynamic pink noise soundscapes, micro-commitments, and 5-4-3-2-1 sensory grounding to break task paralysis instantly.">
+  <meta name="keywords" content="ADHD focus timer, neuroinclusive timer, pink noise focus app, task paralysis tool, sensory grounding 5-4-3-2-1, hyperfocus flow state, executive dysfunction helper, micro-task commitment tool">
   <meta name="author" content="SIGNALPLAY">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/">
 
-  <!-- Open Graph / Facebook -->
+  <!-- Upgraded Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/">
-  <meta property="og:title" content="HyperFocus Pulse - Neuro-Inclusive ADHD Focus Tool">
-  <meta property="og:description" content="Break task paralysis with dynamic pink noise soundscapes, micro-task commitment, and 5-4-3-2-1 sensory grounding resets.">
+  <meta property="og:title" content="HyperFocus Pulse - Free Neuro-Inclusive ADHD Focus Web App">
+  <meta property="og:description" content="Break ADHD task paralysis instantly with dynamic background pink noise audio masking, micro-commitment task tracking, and quick 5-4-3-2-1 anxiety grounding.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta property="og:site_name" content="SIGNALPLAY">
 
-  <!-- Twitter Card -->
+  <!-- Upgraded Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/">
   <meta name="twitter:title" content="HyperFocus Pulse - Neuro-Inclusive ADHD Focus Tool">
   <meta name="twitter:description" content="Break task paralysis with dynamic pink noise soundscapes, micro-task commitment, and 5-4-3-2-1 sensory grounding resets.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80">
 
-  <!-- JSON-LD Structured Data -->
+  <!-- JSON-LD WebApplication + FAQPage Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,6 +38,7 @@
         "url": "https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/",
         "applicationCategory": "ProductivityApplication",
         "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -69,6 +72,14 @@
               "@type": "Answer",
               "text": "It is a sensory grounding exercise designed to halt overwhelm and anxiety by identifying 5 things to see, 4 to feel, 3 to hear, 2 to smell, and 1 to taste."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Does HyperFocus Pulse require an account or installation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No installation or signup is required. HyperFocus Pulse works instantly inside your web browser as a lightweight Web App / PWA and saves your data locally."
+            }
           }
         ]
       }
@@ -82,7 +93,7 @@
       theme: {
         extend: {
           colors: {
-            pulse: { 500: '#8B5CF6', 600: '#7C3AED', 400: '#A78BFA' },
+            pulse: { 500: '#8B5CF6', 600: '#7C3AED', 400: '#A78BFA', 300: '#C4B5FD' },
             neuro: { bg: '#0F172A', card: '#1E293B', border: '#334155' }
           }
         }
@@ -115,7 +126,7 @@
     </div>
     <div class="flex items-center gap-3">
       <span id="streak" class="text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">⚡ 0d</span>
-      <button id="audio-toggle-btn" onclick="toggleAudioSettings()" class="p-2 rounded-xl glass hover:bg-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center relative" aria-label="Audio Soundscape Controls">
+      <button id="audio-toggle-btn" onclick="toggleAudioSettings()" class="p-2 rounded-xl glass hover:bg-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center relative transition" aria-label="Audio Soundscape Controls">
         <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         <span id="audio-status-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-slate-500"></span>
       </button>
@@ -124,6 +135,12 @@
 
   <!-- Main Focus Stage (Above Fold Interactive UI) -->
   <main class="w-full max-w-md mx-auto p-4 flex-1 flex flex-col justify-center items-center gap-6">
+
+    <!-- Visual Audio / Flow State Badge -->
+    <div id="flow-badge" class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[11px] font-medium text-slate-400 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-slate-500" id="flow-indicator-dot"></span>
+      <span id="flow-status-text">Audio Off • Idle Flow</span>
+    </div>
 
     <!-- Radial Interactive Timer -->
     <div class="relative w-64 h-64 flex items-center justify-center">
@@ -161,7 +178,7 @@
       </div>
       <div class="flex gap-2">
         <input type="text" id="task-input" placeholder="Break down task into 1 tiny step..." class="flex-1 bg-neuro-bg border border-neuro-border rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-pulse-500 min-h-[44px]">
-        <button onclick="addTask()" class="bg-slate-700 hover:bg-slate-600 px-4 rounded-xl font-bold text-slate-200 min-h-[44px]">Add</button>
+        <button onclick="addTask()" class="bg-slate-700 hover:bg-slate-600 px-4 rounded-xl font-bold text-slate-200 min-h-[44px] transition">Add</button>
       </div>
       <ul id="task-list" class="flex flex-col gap-2 max-h-32 overflow-y-auto"></ul>
     </div>
@@ -174,16 +191,16 @@
         <span>🧠</span> How HyperFocus Pulse Works
       </h2>
       <p class="text-xs leading-relaxed text-slate-300">
-        Designed for neurodivergent minds tackling executive dysfunction and ADHD task paralysis. HyperFocus Pulse leverages gentle micro-commitments, visual feedback loops, and sound masking to make starting work effortless.
+        Designed for neurodivergent minds tackling executive dysfunction and ADHD task paralysis. HyperFocus Pulse leverages gentle micro-commitments, visual feedback loops, and dynamic sound masking to make starting work effortless.
       </p>
       <div class="grid grid-cols-2 gap-2 mt-1">
         <div class="bg-slate-800/40 border border-slate-700/40 p-2.5 rounded-xl text-xs">
           <span class="font-semibold text-pulse-400 block mb-1">1. Micro-Commit</span>
-          Write down one tiny action step to eliminate initial friction.
+          Write down one tiny action step to eliminate initial friction and task paralysis.
         </div>
         <div class="bg-slate-800/40 border border-slate-700/40 p-2.5 rounded-xl text-xs">
           <span class="font-semibold text-pink-400 block mb-1">2. Sound Masking</span>
-          Pink noise masks intrusive audio frequency changes.
+          Pink noise masks intrusive audio frequency changes and anchors flow state.
         </div>
       </div>
     </div>
@@ -195,7 +212,7 @@
       <div class="flex flex-col gap-3 text-xs">
         <div class="border-b border-slate-700/50 pb-2">
           <h4 class="font-semibold text-slate-200 mb-1">What is Pink Noise and how does it help ADHD?</h4>
-          <p class="text-slate-400 leading-relaxed">Pink noise has balanced acoustic power across lower sound frequencies. It mimics gentle natural sounds, suppressing jarring ambient noises and soothing ADHD mental restlessness.</p>
+          <p class="text-slate-400 leading-relaxed">Pink noise has balanced acoustic power across lower sound frequencies. It mimics gentle natural sounds like rainfall or wind, suppressing jarring ambient noises and soothing ADHD mental restlessness.</p>
         </div>
 
         <div class="border-b border-slate-700/50 pb-2">
@@ -203,23 +220,28 @@
           <p class="text-slate-400 leading-relaxed">When overwhelmed by panic or distraction, sensory grounding redirects focus to physical reality using your 5 senses to stabilize your nervous system within seconds.</p>
         </div>
 
-        <div>
+        <div class="border-b border-slate-700/50 pb-2">
           <h4 class="font-semibold text-slate-200 mb-1">Is HyperFocus Pulse free to use?</h4>
           <p class="text-slate-400 leading-relaxed">Yes. HyperFocus Pulse is 100% free, Web/PWA ready, and stores your streaks and tasks locally on your device without registering an account.</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-200 mb-1">How do micro-commitments defeat task paralysis?</h4>
+          <p class="text-slate-400 leading-relaxed">Executive dysfunction often stems from overwhelming task sizes. Breaking work down into single 2-minute actionable micro-steps reduces dopamine friction and gets momentum moving.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Audio & Grounding Modal -->
+  <!-- Audio & Grounding Modal (Clean Fixed Close Button) -->
   <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="glass w-full max-w-sm rounded-3xl p-6 flex flex-col gap-4 border border-slate-700">
       <div class="flex justify-between items-center">
         <h3 id="modal-title" class="font-bold text-lg text-slate-100">Binaural Soundscape</h3>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-slate-700/50" aria-label="Close modal">✕</button>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-slate-700/50 text-xl font-bold transition" aria-label="Close modal">✕</button>
       </div>
       <div id="modal-content" class="flex flex-col gap-3"></div>
-      <button onclick="closeModal()" class="w-full mt-2 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold text-sm min-h-[44px] flex items-center justify-center">
+      <button onclick="closeModal()" class="w-full mt-2 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold text-sm min-h-[44px] flex items-center justify-center transition">
         Close Window
       </button>
     </div>
@@ -228,7 +250,7 @@
   <!-- Footer & Share/Ads -->
   <footer class="w-full max-w-md mx-auto p-4 flex flex-col gap-3">
     <div class="flex justify-between items-center gap-2">
-      <button onclick="shareApp()" class="flex-1 glass py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-700 flex items-center justify-center gap-2 min-h-[44px]">
+      <button onclick="shareApp()" class="flex-1 glass py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-700 flex items-center justify-center gap-2 min-h-[44px] transition">
         <svg class="w-4 h-4 text-pulse-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
         Share Momentum
       </button>
@@ -274,10 +296,17 @@
 
     function updateAudioIndicator() {
       const dot = document.getElementById('audio-status-dot');
+      const flowDot = document.getElementById('flow-indicator-dot');
+      const flowText = document.getElementById('flow-status-text');
+
       if (isAudioPlaying) {
         dot.className = "absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+        flowDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        flowText.innerText = isRunning ? "Pink Noise Active • Flow State" : "Pink Noise Active • Paused Timer";
       } else {
         dot.className = "absolute top-2 right-2 w-2 h-2 rounded-full bg-slate-500";
+        flowDot.className = isRunning ? "w-2 h-2 rounded-full bg-pulse-400 animate-pulse" : "w-2 h-2 rounded-full bg-slate-500";
+        flowText.innerText = isRunning ? "Audio Muted • Flow Running" : "Audio Muted • Idle Flow";
       }
     }
 
@@ -292,7 +321,7 @@
         li.className = `flex items-center justify-between p-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-xs ${t.completed ? 'line-through opacity-50' : ''}`;
         li.innerHTML = `
           <span onclick="toggleTask(${i})" class="cursor-pointer flex-1 truncate">${t.text}</span>
-          <button onclick="removeTask(${i})" class="text-rose-400 p-1 min-h-[36px] min-w-[36px] flex items-center justify-center" aria-label="Remove Task">✕</button>
+          <button onclick="removeTask(${i})" class="text-rose-400 hover:text-rose-300 p-1 min-h-[36px] min-w-[36px] flex items-center justify-center font-bold" aria-label="Remove Task">✕</button>
         `;
         list.appendChild(li);
       });
@@ -353,6 +382,7 @@
           }
         }, 1000);
       }
+      updateAudioIndicator();
     }
 
     function resetTimer() {
@@ -363,6 +393,7 @@
       document.getElementById('main-btn').innerText = 'START FLOW';
       stopNoise();
       updateDisplay();
+      updateAudioIndicator();
     }
 
     function extendHyperfocus() {
@@ -418,8 +449,8 @@
       document.getElementById('modal-title').innerText = "Focus Soundscape";
       document.getElementById('modal-content').innerHTML = `
         <p class="text-xs text-slate-300">Pink noise dynamically plays during focus sessions to dampen distracting background frequencies.</p>
-        <button onclick="startNoise()" class="bg-pulse-600 hover:bg-pulse-500 text-white py-3 rounded-xl font-bold min-h-[44px]">Test Pink Noise</button>
-        <button onclick="stopNoise()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 py-3 rounded-xl font-bold min-h-[44px]">Mute Noise</button>
+        <button onclick="startNoise()" class="bg-pulse-600 hover:bg-pulse-500 text-white py-3 rounded-xl font-bold min-h-[44px] transition">Test Pink Noise</button>
+        <button onclick="stopNoise()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 py-3 rounded-xl font-bold min-h-[44px] transition">Mute Noise</button>
       `;
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -462,6 +493,7 @@
     }
 
     updateDisplay();
+    updateAudioIndicator();
   </script>
 </body>
 </html>
