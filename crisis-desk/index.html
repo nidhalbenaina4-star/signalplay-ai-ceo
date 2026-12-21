@@ -480,8 +480,10 @@
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
 
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const osc = audioCtx.createGain ? audioCtx.createOscillator() : null;
+          const gain = audioCtx.createGain ? audioCtx.createGain() : null;
+          if (!osc || !gain) return;
+
           osc.connect(gain);
           gain.connect(audioCtx.destination);
 
