@@ -12,19 +12,79 @@
     .glow-gum { box-shadow: 0 0 25px -5px rgba(255, 144, 232, 0.25); }
     input[type=range]::-webkit-slider-thumb { appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #6366f1; cursor: pointer; border: 2px solid #ffffff; }
   </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JS4B6C039D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-JS4B6C039D');
-</script>
+  
+  <!-- Structured Data JSON-LD (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ProfitShift",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "Calculate true net payouts between Gumroad and Lemon Squeezy accounting for cross-border, FX, and PayPal fees."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does ProfitShift calculate Gumroad vs Lemon Squeezy net payouts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ProfitShift models base platform fees, standard payment processing, international card surcharges, PayPal processing fees, and currency conversion (FX) margins to give creators an accurate net payout estimate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Merchant of Record (MoR) fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both Gumroad and Lemon Squeezy act as Merchants of Record, handling global sales tax, VAT, and remittance. In exchange, they charge platform fees alongside transaction processing costs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ProfitShift account for international transactions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, ProfitShift allows creators to specify international card purchase percentages and non-USD bank payout conversion rates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Lemon Squeezy always cheaper than Gumroad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not always. For low ticket items or low sales volume, Gumroad's fixed 10% fee can sometimes yield competitive net returns compared to Lemon Squeezy's 5% + $0.50 model."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JS4B6C039D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JS4B6C039D');
+  </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white relative">
+
+  <!-- Notification Toast Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-indigo-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 border border-indigo-400/30">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Notification message</span>
+  </div>
 
   <!-- Header -->
-  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-amber-400 flex items-center justify-center font-black text-slate-950">⚡</div>
@@ -59,7 +119,7 @@
         <div class="space-y-2">
           <div class="flex justify-between text-sm font-medium">
             <label class="text-slate-300">Avg. Product Price</label>
-            <span class="text-indigo-400 font-bold">$<span id="valPrice">49</span></span>
+            <span class="text-indigo-400 font-bold"><span id="valPrice">$49</span></span>
           </div>
           <input type="range" id="inputPrice" min="5" max="500" value="49" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer">
         </div>
@@ -174,22 +234,81 @@
       </div>
     </div>
 
+    <!-- FAQ & How It Works Section -->
+    <section class="glass rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold">How It Works & FAQ</h2>
+        <p class="text-slate-400 text-xs sm:text-sm">Understanding Merchant of Record pricing structures and cross-border fee schedules.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+          <h3 class="font-bold text-indigo-400">1. How are net payouts calculated?</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">ProfitShift accounts for base platform fees, standard payment gateway rates (e.g. 2.9% + 30¢), international card transaction surcharges, PayPal processing markups, and currency payout conversions.</p>
+        </div>
+        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+          <h3 class="font-bold text-indigo-400">2. What are Merchant of Record (MoR) fees?</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Both Gumroad and Lemon Squeezy act as Merchants of Record, handling global VAT, GST, and sales tax compliance. Their fees reflect both software hosting and legal tax liability delegation.</p>
+        </div>
+        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+          <h3 class="font-bold text-indigo-400">3. How do international fees impact revenue?</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Cards issued outside your primary region incur cross-border processing surcharges (typically 1.5%). Payouts to non-USD bank accounts add an extra 1.5% FX conversion fee.</p>
+        </div>
+        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+          <h3 class="font-bold text-indigo-400">4. Is Lemon Squeezy always cheaper?</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Not necessarily. For micro-transactions under $10 or low sales volume, Gumroad's flat 10% rate can yield higher net margins than Lemon Squeezy's fixed 50¢ per-transaction fee.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Ad / Sponsor Slot Footer -->
-    <footer class="pt-8 border-t border-slate-800">
+    <footer class="pt-8 border-t border-slate-800 space-y-6">
       <div class="glass rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div class="flex items-center gap-3">
           <div class="px-2 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded border border-amber-500/20">SPONSOR</div>
           <p class="text-xs text-slate-400"><strong class="text-slate-200">Launching a Digital Product?</strong> Get high-converting product mockups & launch assets in minutes.</p>
         </div>
-        <a href="#" onclick="alert('Ad link clicked!')" class="min-h-[44px] px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold whitespace-nowrap flex items-center justify-center transition">Try Free Tool &rarr;</a>
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/" target="_blank" rel="noopener" class="min-h-[44px] px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold whitespace-nowrap flex items-center justify-center transition">Try Free Tool &rarr;</a>
       </div>
-      <p class="text-center text-xs text-slate-600 mt-6">© ProfitShift. Interactive fees estimated based on public MoR rates. Not affiliated with Gumroad or Lemon Squeezy.</p>
+      
+      <!-- Internal Network Links & Disclaimer -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 pt-4 border-t border-slate-900">
+        <div class="flex items-center gap-4 font-medium">
+          <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/" class="hover:text-slate-300 transition">Home Portal</a>
+          <span>•</span>
+          <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/hyperfocus-pulse/" class="hover:text-slate-300 transition">HyperFocus Pulse</a>
+          <span>•</span>
+          <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/" class="hover:text-slate-300 transition">Crisis Desk</a>
+        </div>
+        <p class="text-center sm:text-right text-slate-600">© ProfitShift. Interactive fees estimated based on public MoR rates. Not affiliated with Gumroad or Lemon Squeezy.</p>
+      </div>
     </footer>
 
   </main>
 
   <script>
     let chartInstance = null;
+
+    const usdFormatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    function formatCurrency(val) {
+      return usdFormatter.format(isNaN(val) ? 0 : val);
+    }
+
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').innerText = message;
+      document.getElementById('toastIcon').innerText = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
 
     function initChart() {
       const ctx = document.getElementById('profitChart').getContext('2d');
@@ -207,9 +326,26 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: { 
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ' ' + formatCurrency(context.parsed.y);
+                }
+              }
+            }
+          },
           scales: {
-            y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+            y: { 
+              ticks: { 
+                color: '#94a3b8',
+                callback: function(value) {
+                  return formatCurrency(value);
+                }
+              }, 
+              grid: { color: '#1e293b' } 
+            },
             x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
           }
         }
@@ -217,51 +353,48 @@
     }
 
     function calculate() {
-      const price = parseFloat(document.getElementById('inputPrice').value);
-      const sales = parseInt(document.getElementById('inputSales').value);
-      const intlPct = parseFloat(document.getElementById('inputIntlPct').value);
-      const fxRate = parseFloat(document.getElementById('inputFx').value);
-      const paypalPct = parseFloat(document.getElementById('inputPaypal').value);
+      const price = parseFloat(document.getElementById('inputPrice').value) || 0;
+      const sales = parseInt(document.getElementById('inputSales').value, 10) || 0;
+      const intlPct = parseFloat(document.getElementById('inputIntlPct').value) || 0;
+      const fxRate = parseFloat(document.getElementById('inputFx').value) || 0;
+      const paypalPct = parseFloat(document.getElementById('inputPaypal').value) || 0;
 
-      document.getElementById('valPrice').innerText = price;
+      document.getElementById('valPrice').innerText = formatCurrency(price);
       document.getElementById('valSales').innerText = sales;
 
       const gross = price * sales;
 
-      // Gumroad: 10% Flat Base Fee + 2.9% + 30c processing (standard Stripe/PayPal built-in passing) + FX & Intl fees
-      // Gumroad covers taxes as MoR. Standard processing: 2.9% + $0.30 per sale. 
-      // Intl surcharge ~ 1%, PayPal fee ~ 1% add-on if applicable.
+      // Gumroad logic
       const gumBase = gross * 0.10;
       const gumProc = (gross * 0.029) + (sales * 0.30) + (gross * intlPct * 0.015) + (gross * paypalPct * 0.01);
-      const gumFx = (gross - gumBase - gumProc) * fxRate;
+      const gumFx = Math.max(0, gross - gumBase - gumProc) * fxRate;
       const gumTotalFees = gumBase + gumProc + gumFx;
-      const gumNetVal = gross - gumTotalFees;
+      const gumNetVal = Math.max(0, gross - gumTotalFees);
 
-      // Lemon Squeezy: 5% + $0.50 per transaction. 
-      // Surcharges: +1.5% for PayPal, +1.5% for Intl cards. Payout FX fee ~ 1.5% or custom payout fee.
+      // Lemon Squeezy logic
       const lsBase = (gross * 0.05) + (sales * 0.50);
       const lsProc = (gross * intlPct * 0.015) + (gross * paypalPct * 0.015);
-      const lsFx = (gross - lsBase - lsProc) * fxRate;
+      const lsFx = Math.max(0, gross - lsBase - lsProc) * fxRate;
       const lsTotalFees = lsBase + lsProc + lsFx;
-      const lsNetVal = gross - lsTotalFees;
+      const lsNetVal = Math.max(0, gross - lsTotalFees);
 
-      // Update UI Text
-      document.getElementById('gumNet').innerText = '$' + Math.max(0, gumNetVal).toLocaleString('en-US', {maximumFractionDigits:0});
-      document.getElementById('gumBaseFee').innerText = '$' + Math.round(gumBase).toLocaleString();
-      document.getElementById('gumProcFee').innerText = '$' + Math.round(gumProc).toLocaleString();
-      document.getElementById('gumFxFee').innerText = '$' + Math.round(gumFx).toLocaleString();
-      document.getElementById('gumTotalFee').innerText = '$' + Math.round(gumTotalFees).toLocaleString();
+      // Update UI Text with Unified Currency Formatting
+      document.getElementById('gumNet').innerText = formatCurrency(gumNetVal);
+      document.getElementById('gumBaseFee').innerText = formatCurrency(gumBase);
+      document.getElementById('gumProcFee').innerText = formatCurrency(gumProc);
+      document.getElementById('gumFxFee').innerText = formatCurrency(gumFx);
+      document.getElementById('gumTotalFee').innerText = formatCurrency(gumTotalFees);
 
-      document.getElementById('lsNet').innerText = '$' + Math.max(0, lsNetVal).toLocaleString('en-US', {maximumFractionDigits:0});
-      document.getElementById('lsBaseFee').innerText = '$' + Math.round(lsBase).toLocaleString();
-      document.getElementById('lsProcFee').innerText = '$' + Math.round(lsProc).toLocaleString();
-      document.getElementById('lsFxFee').innerText = '$' + Math.round(lsFx).toLocaleString();
-      document.getElementById('lsTotalFee').innerText = '$' + Math.round(lsTotalFees).toLocaleString();
+      document.getElementById('lsNet').innerText = formatCurrency(lsNetVal);
+      document.getElementById('lsBaseFee').innerText = formatCurrency(lsBase);
+      document.getElementById('lsProcFee').innerText = formatCurrency(lsProc);
+      document.getElementById('lsFxFee').innerText = formatCurrency(lsFx);
+      document.getElementById('lsTotalFee').innerText = formatCurrency(lsTotalFees);
 
       // Winner Banner
       const diff = Math.abs(lsNetVal - gumNetVal);
       const winner = lsNetVal >= gumNetVal ? 'Lemon Squeezy' : 'Gumroad';
-      document.getElementById('winnerText').innerText = `${winner} saves you ~$${Math.round(diff).toLocaleString()}/mo`;
+      document.getElementById('winnerText').innerText = `${winner} saves you ~${formatCurrency(diff)}/mo`;
       document.getElementById('winnerBadge').className = `px-3 py-1 rounded-full text-xs font-bold ${winner === 'Lemon Squeezy' ? 'bg-amber-400 text-slate-950' : 'bg-pink-500 text-white'}`;
 
       // Update Chart
@@ -284,7 +417,7 @@
 
       const csvContent = "data:text/csv;charset=utf-8," 
         + "Metric,Value\n"
-        + `Avg Product Price,$${price}\n`
+        + `Avg Product Price,${formatCurrency(parseFloat(price) || 0)}\n`
         + `Monthly Sales,${sales}\n`
         + `Gumroad Monthly Net,${gumNet}\n`
         + `Lemon Squeezy Monthly Net,${lsNet}\n`;
@@ -296,6 +429,7 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      showToast('Profit model exported as CSV!', '📊');
     }
 
     function shareCalc() {
@@ -303,7 +437,7 @@
         navigator.share({ title: 'ProfitShift Calculator', url: window.location.href }).catch(() => {});
       } else {
         navigator.clipboard.writeText(window.location.href);
-        alert('Calculator URL copied to clipboard!');
+        showToast('Link copied to clipboard!', '🔗');
       }
     }
 
@@ -314,16 +448,20 @@
       try {
         const saved = JSON.parse(localStorage.getItem('ps_calc_state'));
         if (saved) {
-          document.getElementById('inputPrice').value = saved.price || 49;
-          document.getElementById('inputSales').value = saved.sales || 150;
-          document.getElementById('inputIntlPct').value = saved.intlPct || 0.30;
-          document.getElementById('inputFx').value = saved.fxRate || 0.015;
-          document.getElementById('inputPaypal').value = saved.paypalPct || 0.20;
+          document.getElementById('inputPrice').value = saved.price ?? 49;
+          document.getElementById('inputSales').value = saved.sales ?? 150;
+          document.getElementById('inputIntlPct').value = saved.intlPct ?? 0.30;
+          document.getElementById('inputFx').value = saved.fxRate ?? 0.015;
+          document.getElementById('inputPaypal').value = saved.paypalPct ?? 0.20;
         }
       } catch (e) {}
 
       ['inputPrice', 'inputSales', 'inputIntlPct', 'inputFx', 'inputPaypal'].forEach(id => {
-        document.getElementById(id).addEventListener('input', calculate);
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', calculate);
+          el.addEventListener('change', calculate);
+        }
       });
 
       calculate();
