@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfitShift | Gumroad vs Lemon Squeezy Net Payout Calculator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .glass { background: rgba(18, 24, 38, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glow-lemon { box-shadow: 0 0 25px -5px rgba(254, 225, 62, 0.25); }
+    .glow-gum { box-shadow: 0 0 25px -5px rgba(255, 144, 232, 0.25); }
+    input[type=range]::-webkit-slider-thumb { appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #6366f1; cursor: pointer; border: 2px solid #ffffff; }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JS4B6C039D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JS4B6C039D');
+</script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-amber-400 flex items-center justify-center font-black text-slate-950">⚡</div>
+        <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">ProfitShift</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="shareCalc()" class="min-h-[44px] px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-2 border border-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    
+    <!-- Hero / Title -->
+    <div class="text-center space-y-3 max-w-2xl mx-auto">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Gumroad vs. Lemon Squeezy</h1>
+      <p class="text-slate-400 text-sm sm:text-base">Calculate your true net payout after hidden payment processing, cross-border fees, FX conversion, and MoR sales tax deductions.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Inputs Panel -->
+      <div class="lg:col-span-5 glass rounded-2xl p-6 space-y-6">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>⚙️</span> Sales Parameters
+        </h2>
+
+        <!-- Product Price -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm font-medium">
+            <label class="text-slate-300">Avg. Product Price</label>
+            <span class="text-indigo-400 font-bold">$<span id="valPrice">49</span></span>
+          </div>
+          <input type="range" id="inputPrice" min="5" max="500" value="49" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+        </div>
+
+        <!-- Monthly Sales Volume -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm font-medium">
+            <label class="text-slate-300">Monthly Sales Volume</label>
+            <span class="text-indigo-400 font-bold"><span id="valSales">150</span> sales</span>
+          </div>
+          <input type="range" id="inputSales" min="10" max="2000" step="10" value="150" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+        </div>
+
+        <!-- Advanced Options Toggles -->
+        <div class="border-t border-slate-800 pt-4 space-y-4">
+          <h3 class="text-xs uppercase font-bold tracking-wider text-slate-500">Cross-Border & FX Factors</h3>
+          
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-300">Intl Cards Rate (% of sales)</span>
+            <select id="inputIntlPct" class="bg-slate-900 border border-slate-700 text-xs rounded-lg p-2 focus:ring-1 focus:ring-indigo-500">
+              <option value="0.10">10% Intl</option>
+              <option value="0.30" selected>30% Intl</option>
+              <option value="0.60">60% Intl</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-300">Payout Currency Conversion</span>
+            <select id="inputFx" class="bg-slate-900 border border-slate-700 text-xs rounded-lg p-2 focus:ring-1 focus:ring-indigo-500">
+              <option value="0">None (Payout in USD)</option>
+              <option value="0.015" selected>1.5% FX Fee (Non-USD Bank)</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-300">PayPal Usage Rate</span>
+            <select id="inputPaypal" class="bg-slate-900 border border-slate-700 text-xs rounded-lg p-2 focus:ring-1 focus:ring-indigo-500">
+              <option value="0">0% (Stripe Only)</option>
+              <option value="0.20" selected>20% PayPal Sales</option>
+              <option value="0.50">50% PayPal Sales</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="downloadCSV()" class="w-full min-h-[44px] bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-medium text-sm transition flex items-center justify-center gap-2 border border-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export Profit Model (.CSV)
+        </button>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Winner Banner -->
+        <div id="winnerBanner" class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-indigo-400 font-bold uppercase tracking-wider">Most Profitable Option</div>
+            <div id="winnerText" class="text-xl font-black text-white">Lemon Squeezy saves you $0/mo</div>
+          </div>
+          <span id="winnerBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500 text-white">Winner</span>
+        </div>
+
+        <!-- Comparison Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Gumroad Card -->
+          <div class="glass glow-gum rounded-2xl p-5 space-y-4 border-t-2 border-t-pink-500">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-pink-400 text-lg">Gumroad</span>
+              <span class="text-xs bg-pink-950 text-pink-300 px-2.5 py-1 rounded-full border border-pink-800/50">10% Flat Rate</span>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">Est. Monthly Net Payout</div>
+              <div class="text-3xl font-extrabold text-white" id="gumNet">$0</div>
+            </div>
+            <div class="text-xs space-y-1.5 border-t border-slate-800/80 pt-3 text-slate-400">
+              <div class="flex justify-between"><span>Base Platform Fee:</span><span class="text-slate-200" id="gumBaseFee">$0</span></div>
+              <div class="flex justify-between"><span>Payment Processing:</span><span class="text-slate-200" id="gumProcFee">$0</span></div>
+              <div class="flex justify-between"><span>FX/Payout Fees:</span><span class="text-slate-200" id="gumFxFee">$0</span></div>
+              <div class="flex justify-between font-semibold text-slate-300 pt-1 border-t border-slate-800/40"><span>Total Fees Kept:</span><span class="text-pink-400" id="gumTotalFee">$0</span></div>
+            </div>
+          </div>
+
+          <!-- Lemon Squeezy Card -->
+          <div class="glass glow-lemon rounded-2xl p-5 space-y-4 border-t-2 border-t-amber-400">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-300 text-lg">Lemon Squeezy</span>
+              <span class="text-xs bg-amber-950 text-amber-300 px-2.5 py-1 rounded-full border border-amber-800/50">5% + 50¢</span>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">Est. Monthly Net Payout</div>
+              <div class="text-3xl font-extrabold text-white" id="lsNet">$0</div>
+            </div>
+            <div class="text-xs space-y-1.5 border-t border-slate-800/80 pt-3 text-slate-400">
+              <div class="flex justify-between"><span>Base Platform Fee:</span><span class="text-slate-200" id="lsBaseFee">$0</span></div>
+              <div class="flex justify-between"><span>Intl/PayPal Surcharges:</span><span class="text-slate-200" id="lsProcFee">$0</span></div>
+              <div class="flex justify-between"><span>Payout FX Surcharge:</span><span class="text-slate-200" id="lsFxFee">$0</span></div>
+              <div class="flex justify-between font-semibold text-slate-300 pt-1 border-t border-slate-800/40"><span>Total Fees Kept:</span><span class="text-amber-400" id="lsTotalFee">$0</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Chart Section -->
+        <div class="glass rounded-2xl p-4 sm:p-6">
+          <h3 class="text-sm font-bold text-slate-300 mb-4">Monthly Net Revenue Comparison</h3>
+          <div class="h-48 sm:h-64">
+            <canvas id="profitChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Ad / Sponsor Slot Footer -->
+    <footer class="pt-8 border-t border-slate-800">
+      <div class="glass rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3">
+          <div class="px-2 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded border border-amber-500/20">SPONSOR</div>
+          <p class="text-xs text-slate-400"><strong class="text-slate-200">Launching a Digital Product?</strong> Get high-converting product mockups & launch assets in minutes.</p>
+        </div>
+        <a href="#" onclick="alert('Ad link clicked!')" class="min-h-[44px] px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold whitespace-nowrap flex items-center justify-center transition">Try Free Tool &rarr;</a>
+      </div>
+      <p class="text-center text-xs text-slate-600 mt-6">© ProfitShift. Interactive fees estimated based on public MoR rates. Not affiliated with Gumroad or Lemon Squeezy.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    let chartInstance = null;
+
+    function initChart() {
+      const ctx = document.getElementById('profitChart').getContext('2d');
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Gumroad', 'Lemon Squeezy'],
+          datasets: [{
+            label: 'Net Payout ($)',
+            data: [0, 0],
+            backgroundColor: ['rgba(255, 144, 232, 0.8)', 'rgba(254, 225, 62, 0.8)'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function calculate() {
+      const price = parseFloat(document.getElementById('inputPrice').value);
+      const sales = parseInt(document.getElementById('inputSales').value);
+      const intlPct = parseFloat(document.getElementById('inputIntlPct').value);
+      const fxRate = parseFloat(document.getElementById('inputFx').value);
+      const paypalPct = parseFloat(document.getElementById('inputPaypal').value);
+
+      document.getElementById('valPrice').innerText = price;
+      document.getElementById('valSales').innerText = sales;
+
+      const gross = price * sales;
+
+      // Gumroad: 10% Flat Base Fee + 2.9% + 30c processing (standard Stripe/PayPal built-in passing) + FX & Intl fees
+      // Gumroad covers taxes as MoR. Standard processing: 2.9% + $0.30 per sale. 
+      // Intl surcharge ~ 1%, PayPal fee ~ 1% add-on if applicable.
+      const gumBase = gross * 0.10;
+      const gumProc = (gross * 0.029) + (sales * 0.30) + (gross * intlPct * 0.015) + (gross * paypalPct * 0.01);
+      const gumFx = (gross - gumBase - gumProc) * fxRate;
+      const gumTotalFees = gumBase + gumProc + gumFx;
+      const gumNetVal = gross - gumTotalFees;
+
+      // Lemon Squeezy: 5% + $0.50 per transaction. 
+      // Surcharges: +1.5% for PayPal, +1.5% for Intl cards. Payout FX fee ~ 1.5% or custom payout fee.
+      const lsBase = (gross * 0.05) + (sales * 0.50);
+      const lsProc = (gross * intlPct * 0.015) + (gross * paypalPct * 0.015);
+      const lsFx = (gross - lsBase - lsProc) * fxRate;
+      const lsTotalFees = lsBase + lsProc + lsFx;
+      const lsNetVal = gross - lsTotalFees;
+
+      // Update UI Text
+      document.getElementById('gumNet').innerText = '$' + Math.max(0, gumNetVal).toLocaleString('en-US', {maximumFractionDigits:0});
+      document.getElementById('gumBaseFee').innerText = '$' + Math.round(gumBase).toLocaleString();
+      document.getElementById('gumProcFee').innerText = '$' + Math.round(gumProc).toLocaleString();
+      document.getElementById('gumFxFee').innerText = '$' + Math.round(gumFx).toLocaleString();
+      document.getElementById('gumTotalFee').innerText = '$' + Math.round(gumTotalFees).toLocaleString();
+
+      document.getElementById('lsNet').innerText = '$' + Math.max(0, lsNetVal).toLocaleString('en-US', {maximumFractionDigits:0});
+      document.getElementById('lsBaseFee').innerText = '$' + Math.round(lsBase).toLocaleString();
+      document.getElementById('lsProcFee').innerText = '$' + Math.round(lsProc).toLocaleString();
+      document.getElementById('lsFxFee').innerText = '$' + Math.round(lsFx).toLocaleString();
+      document.getElementById('lsTotalFee').innerText = '$' + Math.round(lsTotalFees).toLocaleString();
+
+      // Winner Banner
+      const diff = Math.abs(lsNetVal - gumNetVal);
+      const winner = lsNetVal >= gumNetVal ? 'Lemon Squeezy' : 'Gumroad';
+      document.getElementById('winnerText').innerText = `${winner} saves you ~$${Math.round(diff).toLocaleString()}/mo`;
+      document.getElementById('winnerBadge').className = `px-3 py-1 rounded-full text-xs font-bold ${winner === 'Lemon Squeezy' ? 'bg-amber-400 text-slate-950' : 'bg-pink-500 text-white'}`;
+
+      // Update Chart
+      if (chartInstance) {
+        chartInstance.data.datasets[0].data = [Math.max(0, Math.round(gumNetVal)), Math.max(0, Math.round(lsNetVal))];
+        chartInstance.update();
+      }
+
+      // Save State
+      try {
+        localStorage.setItem('ps_calc_state', JSON.stringify({ price, sales, intlPct, fxRate, paypalPct }));
+      } catch (e) {}
+    }
+
+    function downloadCSV() {
+      const price = document.getElementById('inputPrice').value;
+      const sales = document.getElementById('inputSales').value;
+      const gumNet = document.getElementById('gumNet').innerText;
+      const lsNet = document.getElementById('lsNet').innerText;
+
+      const csvContent = "data:text/csv;charset=utf-8," 
+        + "Metric,Value\n"
+        + `Avg Product Price,$${price}\n`
+        + `Monthly Sales,${sales}\n`
+        + `Gumroad Monthly Net,${gumNet}\n`
+        + `Lemon Squeezy Monthly Net,${lsNet}\n`;
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `ProfitShift_Comparison_$${price}x${sales}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function shareCalc() {
+      if (navigator.share) {
+        navigator.share({ title: 'ProfitShift Calculator', url: window.location.href }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Calculator URL copied to clipboard!');
+      }
+    }
+
+    // Event Listeners & Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      initChart();
+      
+      try {
+        const saved = JSON.parse(localStorage.getItem('ps_calc_state'));
+        if (saved) {
+          document.getElementById('inputPrice').value = saved.price || 49;
+          document.getElementById('inputSales').value = saved.sales || 150;
+          document.getElementById('inputIntlPct').value = saved.intlPct || 0.30;
+          document.getElementById('inputFx').value = saved.fxRate || 0.015;
+          document.getElementById('inputPaypal').value = saved.paypalPct || 0.20;
+        }
+      } catch (e) {}
+
+      ['inputPrice', 'inputSales', 'inputIntlPct', 'inputFx', 'inputPaypal'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculate);
+      });
+
+      calculate();
+    });
+  </script>
+</body>
+</html>
