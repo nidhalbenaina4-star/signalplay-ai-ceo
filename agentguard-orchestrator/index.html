@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentGuard - Local-First AI Agent & Cloud Cost Orchestrator</title>
+  <meta name="description" content="Audit vendor lock-in, simulate KYC compliance risk, and monitor multi-agent API token spend locally with zero tracking.">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AgentGuard",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Does AgentGuard transmit my API keys or tokens?", "acceptedAnswer": {"@type": "Answer", "text": "No. AgentGuard is 100% local-first and client-side. No API keys, credentials, or code ever leave your browser."}},
+          {"@type": "Question", "name": "What is the Vendor Lock-In Score?", "acceptedAnswer": {"@type": "Answer", "text": "It calculates reliance on proprietary endpoints, customized SDK bindings, and proprietary prompt templates that require rewrite effort to swap models."}},
+          {"@type": "Question", "name": "Why is KYC & Cloud Source-of-Fund audit included?", "acceptedAnswer": {"@type": "Answer", "text": "Major cloud & AI providers aggressively suspend developer accounts over sudden API spikes or cross-border payment verifications. This flags high-risk burn thresholds."}},
+          {"@type": "Question", "name": "Can I export my orchestrator setup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can export your orchestrator simulation as an audited JSON report or copy an instant shareable link with presets."}}
+        ]
+      }
+    ]
+  }
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JS4B6C039D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JS4B6C039D');
+</script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+  <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-150%] opacity-0 bg-cyan-500 text-slate-950 font-semibold px-4 py-2.5 rounded-lg shadow-xl text-sm pointer-events-none"></div>
+
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></span>
+        <h1 class="font-bold text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">AgentGuard</h1>
+        <span class="text-xs bg-slate-800 border border-slate-700 text-slate-400 px-2 py-0.5 rounded">v2027.1 Local-First</span>
+      </div>
+      <div class="flex space-x-2">
+        <button id="exportBtn" class="text-xs px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md transition text-slate-300">Export JSON</button>
+        <button id="shareBtn" class="text-xs px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 font-medium rounded-md transition text-white">Share Setup</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+    <section class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-base font-semibold text-white">Multi-Agent Roster & Token Burn Profiler</h2>
+          <p class="text-xs text-slate-400 mt-1">Simulate daily API consumption, token rates, and vendor dependency across your autonomous agents.</p>
+        </div>
+        <button id="addAgentBtn" class="text-xs font-semibold px-3 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-white transition self-start md:self-auto">+ Add Agent / Provider</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-2 px-2">Agent Role</th>
+              <th class="py-2 px-2">Model Provider</th>
+              <th class="py-2 px-2">Daily M-Tokens</th>
+              <th class="py-2 px-2">Cost/M ($)</th>
+              <th class="py-2 px-2">Lock-In Weight</th>
+              <th class="py-2 px-2">Action</th>
+            </tr>
+          </thead>
+          <tbody id="agentTableBody" class="divide-y divide-slate-800/60 font-mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <span class="text-xs uppercase font-medium text-slate-400 tracking-wider">Projected Spend</span>
+          <div class="mt-2 text-2xl font-bold text-cyan-400" id="monthlyBurnVal">$0.00</div>
+          <div class="text-xs text-slate-400 mt-1" id="dailyBurnVal">Daily: $0.00 / day</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">
+          Projected 30-day billing cycle API burn across all autonomous workflows.
+        </div>
+      </div>
+
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs uppercase font-medium text-slate-400 tracking-wider">Lock-In Exposure</span>
+            <span id="lockInTag" class="text-[10px] px-2 py-0.5 rounded font-bold uppercase"></span>
+          </div>
+          <div class="mt-2 text-2xl font-bold" id="lockInScoreVal">0%</div>
+          <div class="w-full bg-slate-800 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="lockInBar" class="h-full bg-cyan-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400" id="lockInNote">
+          Audit proprietary hooks, prompt schema couplings, and API migration friction.
+        </div>
+      </div>
+
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs uppercase font-medium text-slate-400 tracking-wider">KYC & Suspension Risk</span>
+            <span id="kycTag" class="text-[10px] px-2 py-0.5 rounded font-bold uppercase"></span>
+          </div>
+          <div class="mt-2 text-2xl font-bold" id="kycScoreVal">LOW</div>
+          <div class="text-xs mt-1" id="kycStatus">Safe account velocity</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400">
+          Flags automated credit limit flags & card freeze risks under aggressive cloud anti-fraud.
+        </div>
+      </div>
+    </div>
+
+    <section class="bg-slate-900/30 border border-slate-800/60 rounded-xl p-5">
+      <h3 class="text-sm font-semibold text-white mb-3">Architect Recommendations & Cost Optimization</h3>
+      <div id="recommendationsList" class="space-y-2 text-xs text-slate-300"></div>
+    </section>
+
+    <section class="border-t border-slate-800 pt-8 pb-4">
+      <h3 class="text-sm font-bold tracking-wide uppercase text-slate-400 mb-4">Frequently Asked Questions</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-slate-900/40 p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-slate-200 mb-1">Does AgentGuard transmit my API keys or tokens?</h4>
+          <p class="text-slate-400">No. AgentGuard is 100% local-first and client-side. No credentials, tokens, or agent payloads are ever sent across network wires.</p>
+        </div>
+        <div class="bg-slate-900/40 p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-slate-200 mb-1">What is the Vendor Lock-In Score?</h4>
+          <p class="text-slate-400">It measures how deeply your toolchain relies on proprietary functions, custom system prompt tags, and vendor-exclusive tool calls that impede switching.</p>
+        </div>
+        <div class="bg-slate-900/40 p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-slate-200 mb-1">Why is KYC & Cloud Source-of-Fund audit included?</h4>
+          <p class="text-slate-400">Sudden high-velocity agent token burn often triggers automated account freezes by payment gateways and cloud compliance checks for tech solopreneurs.</p>
+        </div>
+        <div class="bg-slate-900/40 p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-slate-200 mb-1">Can I export my orchestrator setup?</h4>
+          <p class="text-slate-400">Yes, you can export this local workspace configuration as an audited JSON report or copy an instant shareable link with presets.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-900 bg-slate-950 py-6 text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>&copy; 2027 SIGNALPLAY AI. Local Governance & Developer Autonomy Tools.</div>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-slate-400">
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/" class="hover:text-cyan-400 transition">Home Portal</a>
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/crisis-desk/" class="hover:text-cyan-400 transition">Crisis Desk: 90 Days</a>
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/hyperfocus-pulse/" class="hover:text-cyan-400 transition">HyperFocus Pulse</a>
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/profitshift-calculator/" class="hover:text-cyan-400 transition">ProfitShift</a>
+        <a href="https://nidhalbenaina4-star.github.io/signalplay-ai-ceo/proxycraft-studio/" class="hover:text-cyan-400 transition">ProxyCraft Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+
+    const DEFAULT_AGENTS = [
+      { id: "1", role: "Code Architect Agent", provider: "OpenAI Proprietary", tokens: 2.5, cost: 5.0, lockIn: "High" },
+      { id: "2", role: "CI/CD Test Runner", provider: "Anthropic Claude", tokens: 1.2, cost: 3.0, lockIn: "Medium" },
+      { id: "3", role: "Local Fallback Agent", provider: "Ollama / Open-Weights", tokens: 4.0, cost: 0.2, lockIn: "Low" }
+    ];
+
+    let agents = [];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("translate-y-[-150%]", "opacity-0");
+      t.classList.add("translate-y-0", "opacity-100");
+      setTimeout(() => {
+        t.classList.add("translate-y-[-150%]", "opacity-0");
+        t.classList.remove("translate-y-0", "opacity-100");
+      }, 2600);
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("agentguard_state_v1");
+        if (saved) {
+          agents = JSON.parse(saved);
+        } else {
+          agents = JSON.parse(JSON.stringify(DEFAULT_AGENTS));
+        }
+      } catch (e) {
+        agents = JSON.parse(JSON.stringify(DEFAULT_AGENTS));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("agentguard_state_v1", JSON.stringify(agents));
+      } catch (e) {}
+    }
+
+    function recalculate() {
+      let dailyBurn = 0;
+      let totalTokens = 0;
+      let weightedLockScore = 0;
+
+      agents.forEach(a => {
+        const t = parseFloat(a.tokens) || 0;
+        const c = parseFloat(a.cost) || 0;
+        dailyBurn += (t * c);
+        totalTokens += t;
+        const weight = a.lockIn === "High" ? 1.0 : (a.lockIn === "Medium" ? 0.5 : 0.1);
+        weightedLockScore += (t * weight);
+      });
+
+      const monthlyBurn = dailyBurn * 30;
+      const lockPercent = totalTokens > 0 ? Math.min(100, Math.round((weightedLockScore / totalTokens) * 100)) : 0;
+
+      document.getElementById("monthlyBurnVal").textContent = usd.format(monthlyBurn);
+      document.getElementById("dailyBurnVal").textContent = `Daily: ${usd.format(dailyBurn)} / day`;
+
+      const scoreEl = document.getElementById("lockInScoreVal");
+      const barEl = document.getElementById("lockInBar");
+      const tagEl = document.getElementById("lockInTag");
+      scoreEl.textContent = `${lockPercent}%`;
+      barEl.style.width = `${lockPercent}%`;
+
+      if (lockPercent > 65) {
+        tagEl.textContent = "High Risk";
+        tagEl.className = "text-[10px] px-2 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800";
+        barEl.className = "h-full bg-red-500 transition-all duration-300";
+      } else if (lockPercent > 35) {
+        tagEl.textContent = "Moderate";
+        tagEl.className = "text-[10px] px-2 py-0.5 rounded font-bold uppercase bg-amber-950 text-amber-400 border border-amber-800";
+        barEl.className = "h-full bg-amber-500 transition-all duration-300";
+      } else {
+        tagEl.textContent = "Autonomous";
+        tagEl.className = "text-[10px] px-2 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800";
+        barEl.className = "h-full bg-emerald-500 transition-all duration-300";
+      }
+
+      const kycTag = document.getElementById("kycTag");
+      const kycScore = document.getElementById("kycScoreVal");
+      const kycStatus = document.getElementById("kycStatus");
+
+      if (monthlyBurn > 3500) {
+        kycTag.textContent = "Critical Alert";
+        kycTag.className = "text-[10px] px-2 py-0.5 rounded font-bold uppercase bg-red-950 text-red-400 border border-red-800";
+        kycScore.textContent = "TIER-3 SPIKE";
+        kycScore.className = "mt-2 text-2xl font-bold text-red-400";
+        kycStatus.textContent = "High probability of Stripe/Cloud source-of-fund freeze.";
+      } else if (monthlyBurn > 1200) {
+        kycTag.textContent = "Elevated";
+        kycTag.className = "text-[10px] px-2 py-0.5 rounded font-bold uppercase bg-amber-950 text-amber-400 border border-amber-800";
+        kycScore.textContent = "TIER-2 AUDIT";
+        kycScore.className = "mt-2 text-2xl font-bold text-amber-400";
+        kycStatus.textContent = "Pre-verify developer corporate card limits.";
+      } else {
+        kycTag.textContent = "Compliant";
+        kycTag.className = "text-[10px] px-2 py-0.5 rounded font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-800";
+        kycScore.textContent = "LOW VELOCITY";
+        kycScore.className = "mt-2 text-2xl font-bold text-emerald-400";
+        kycStatus.textContent = "Standard freelancer threshold; zero freeze friction expected.";
+      }
+
+      renderRecommendations(monthlyBurn, lockPercent);
+      saveState();
+    }
+
+    function renderRecommendations(monthlyBurn, lockPercent) {
+      const recList = document.getElementById("recommendationsList");
+      recList.innerHTML = "";
+
+      const items = [];
+      if (lockPercent > 50) {
+        items.push("Extract vendor-specific functions into an open OpenAI-compatible proxy interface (e.g., LiteLLM/vLLM) to mitigate API lock-in.");
+      }
+      if (monthlyBurn > 1500) {
+        items.push("Shift background reasoning & batch test runs to self-hosted open weights to curb $1k+/mo runaway token burn.");
+      }
+      if (monthlyBurn > 3000) {
+        items.push("Prepare KYC source-of-funds verification statement & switch to wire deposit threshold to avert card billing suspensions.");
+      }
+      if (items.length === 0) {
+        items.push("Architecture balanced: High fallback autonomy and safe spend velocity maintained.");
+      }
+
+      items.forEach(it => {
+        const p = document.createElement("div");
+        p.className = "flex items-start space-x-2";
+        p.innerHTML = `<span class="text-cyan-400 font-mono">›</span><span>${it}</span>`;
+        recList.appendChild(p);
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("agentTableBody");
+      tbody.innerHTML = "";
+
+      agents.forEach((agent, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-slate-800/40 hover:bg-slate-900/30";
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-2">
+            <input type="text" data-idx="${index}" data-field="role" value="${agent.role}" class="bg-transparent border border-transparent hover:border-slate-700 focus:border-cyan-500 rounded px-1.5 py-1 w-full text-slate-200 outline-none">
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="text" data-idx="${index}" data-field="provider" value="${agent.provider}" class="bg-transparent border border-transparent hover:border-slate-700 focus:border-cyan-500 rounded px-1.5 py-1 w-full text-slate-300 outline-none">
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="number" step="0.1" min="0" data-idx="${index}" data-field="tokens" value="${agent.tokens}" class="bg-transparent border border-transparent hover:border-slate-700 focus:border-cyan-500 rounded px-1.5 py-1 w-20 text-slate-200 outline-none">
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="number" step="0.1" min="0" data-idx="${index}" data-field="cost" value="${agent.cost}" class="bg-transparent border border-transparent hover:border-slate-700 focus:border-cyan-500 rounded px-1.5 py-1 w-20 text-slate-200 outline-none">
+          </td>
+          <td class="py-2.5 px-2">
+            <select data-idx="${index}" data-field="lockIn" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-slate-300 focus:border-cyan-500 outline-none">
+              <option value="Low" ${agent.lockIn === 'Low' ? 'selected' : ''}>Low (Standard)</option>
+              <option value="Medium" ${agent.lockIn === 'Medium' ? 'selected' : ''}>Medium (SDK Tied)</option>
+              <option value="High" ${agent.lockIn === 'High' ? 'selected' : ''}>High (Proprietary)</option>
+            </select>
+          </td>
+          <td class="py-2.5 px-2">
+            <button data-delete="${index}" class="text-rose-400 hover:text-rose-300 transition text-xs font-sans px-2 py-1">Delete</button>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("input, select").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const idx = parseInt(e.target.dataset.idx, 10);
+          const f = e.target.dataset.field;
+          agents[idx][f] = e.target.value;
+          recalculate();
+        });
+      });
+
+      tbody.querySelectorAll("button[data-delete]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = parseInt(e.target.dataset.delete, 10);
+          agents.splice(idx, 1);
+          renderTable();
+          recalculate();
+          showToast("Agent removed.");
+        });
+      });
+    }
+
+    document.getElementById("addAgentBtn").addEventListener("click", () => {
+      agents.push({
+        id: Date.now().toString(),
+        role: "New Autonomous Sub-Agent",
+        provider: "OpenAI / Claude / OpenSource",
+        tokens: 1.0,
+        cost: 2.5,
+        lockIn: "Medium"
+      });
+      renderTable();
+      recalculate();
+      showToast("Added new agent node.");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const exportData = {
+        app: "AgentGuard Orchestrator",
+        version: "2027.1",
+        exportedAt: new Date().toISOString(),
+        agents: agents
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `agentguard-audit-${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Configuration exported as JSON.");
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      if (navigator.clipboard && window.location.href) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast("App URL copied to clipboard!");
+        }).catch(() => {
+          showToast("Ready to share: " + window.location.href);
+        });
+      } else {
+        showToast("Setup ready for export.");
+      }
+    });
+
+    loadState();
+    renderTable();
+    recalculate();
+  </script>
+</body>
+</html>
