@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProxyCraft Studio | Next-Gen Nginx & Reverse-Proxy Architect</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: { 50: '#ecfdf5', 500: '#10b981', 600: '#059669', 950: '#022c22' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-box { box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+    </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JS4B6C039D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JS4B6C039D');
+</script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-zinc-800/80 bg-zinc-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-zinc-950 text-xl shadow-lg shadow-emerald-900/30">P</div>
+                <div>
+                    <span class="font-bold tracking-tight text-lg bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">ProxyCraft</span>
+                    <span class="text-xs uppercase px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono ml-2 border border-emerald-500/20">v3.2 QUIC</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div id="security-badge" class="hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Security Grade: <strong id="grade-text">A+</strong></span>
+                </div>
+                <button onclick="shareConfig()" class="h-11 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/60 text-sm font-medium transition flex items-center space-x-2 active:scale-95">
+                    <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                    <span>Share Studio</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Controls Panel (Left 5 Cols) -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="bg-zinc-900/80 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 glow-box backdrop-blur-xl">
+                <h2 class="text-base font-semibold text-zinc-200 mb-4 flex items-center justify-between">
+                    <span>Upstream Architecture</span>
+                    <span class="text-xs text-zinc-500 font-mono">Zero-Backend</span>
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Domain Name</label>
+                        <input type="text" id="cfg-domain" value="app.example.com" oninput="updateConfig()" class="w-full h-11 px-3.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm focus:outline-none focus:border-emerald-500 font-mono transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Upstream Port</label>
+                            <input type="number" id="cfg-port" value="3000" oninput="updateConfig()" class="w-full h-11 px-3.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm focus:outline-none focus:border-emerald-500 font-mono transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1.5">Upstream Host</label>
+                            <input type="text" id="cfg-host" value="127.0.0.1" oninput="updateConfig()" class="w-full h-11 px-3.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm focus:outline-none focus:border-emerald-500 font-mono transition">
+                        </div>
+                    </div>
+
+                    <hr class="border-zinc-800 my-2">
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-medium text-zinc-400 uppercase tracking-wider">Advanced Hardening</label>
+                        
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                            <span class="text-sm font-medium">HTTP/3 QUIC Protocol</span>
+                            <input type="checkbox" id="cfg-http3" checked onchange="updateConfig()" class="w-4 h-4 accent-emerald-500 rounded bg-zinc-900 border-zinc-700">
+                        </label>
+
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                            <span class="text-sm font-medium">WebSocket Auto-Upgrade</span>
+                            <input type="checkbox" id="cfg-ws" checked onchange="updateConfig()" class="w-4 h-4 accent-emerald-500 rounded bg-zinc-900 border-zinc-700">
+                        </label>
+
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                            <span class="text-sm font-medium">Zero-Trust Security Headers</span>
+                            <input type="checkbox" id="cfg-sec" checked onchange="updateConfig()" class="w-4 h-4 accent-emerald-500 rounded bg-zinc-900 border-zinc-700">
+                        </label>
+
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-700 transition">
+                            <span class="text-sm font-medium">Rate Limiting (10r/s + Burst)</span>
+                            <input type="checkbox" id="cfg-rate" checked onchange="updateConfig()" class="w-4 h-4 accent-emerald-500 rounded bg-zinc-900 border-zinc-700">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Panel (Right 7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col space-y-4">
+            <!-- Tabs Header -->
+            <div class="flex items-center justify-between bg-zinc-900/80 p-1.5 rounded-2xl border border-zinc-800 backdrop-blur-xl">
+                <div class="flex space-x-1" id="tab-buttons">
+                    <button onclick="switchTab('nginx')" id="btn-nginx" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-zinc-950 transition shadow">nginx.conf</button>
+                    <button onclick="switchTab('docker')" id="btn-docker" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">docker-compose.yml</button>
+                    <button onclick="switchTab("audit")" id="btn-audit" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">Security Audit</button>
+                </div>
+                <button onclick="copyOutput()" class="h-9 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium transition flex items-center space-x-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                    <span id="copy-label">Copy Config</span>
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="flex-1 bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4 font-mono text-xs overflow-hidden flex flex-col min-h-[420px] backdrop-blur-xl">
+                <!-- Nginx Tab -->
+                <div id="tab-content-nginx" class="flex-1 overflow-auto">
+                    <pre><code id="output-nginx" class="text-zinc-300"></code></pre>
+                </div>
+                <!-- Docker Tab -->
+                <div id="tab-content-docker" class="hidden flex-1 overflow-auto">
+                    <pre><code id="output-docker" class="text-zinc-300"></code></pre>
+                </div>
+                <!-- Audit Tab -->
+                <div id="tab-content-audit" class="hidden flex-1 overflow-y-auto space-y-4 font-sans text-sm">
+                    <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-emerald-400">Mozilla Observatory Grade: <span id="audit-grade">A+</span></h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Automated linting based on modern RFC specs.</p>
+                        </div>
+                        <div class="text-2xl font-bold font-mono text-emerald-400" id="audit-score">98/100</div>
+                    </div>
+                    <div id="audit-list" class="space-y-2">
+                        <!-- Dynamic items injected -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/80 py-6 bg-zinc-900/30 text-center text-xs text-zinc-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2025 SIGNALPLAY ProxyCraft Studio. Built for high-performance infra.</p>
+            <div class="flex space-x-6">
+                <span class="hover:text-zinc-400 cursor-pointer">Privacy</span>
+                <span class="hover:text-zinc-400 cursor-pointer">Terms</span>
+                <span class="hover:text-zinc-400 cursor-pointer">API Docs</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentTab = 'nginx';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            ['nginx', 'docker', 'audit'].forEach(t => {
+                document.getElementById(`tab-content-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`btn-${t}`);
+                if(t === tab) {
+                    btn.className = "px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-zinc-950 transition shadow";
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition";
+                }
+            });
+        }
+
+        function updateConfig() {
+            const domain = document.getElementById('cfg-domain').value || 'example.com';
+            const port = document.getElementById('cfg-port').value || '3000';
+            const host = document.getElementById('cfg-host').value || '127.0.0.1';
+            const http3 = document.getElementById('cfg-http3').checked;
+            const ws = document.getElementById('cfg-ws').checked;
+            const sec = document.getElementById('cfg-sec').checked;
+            const rate = document.getElementById('cfg-rate').checked;
+
+            // Nginx Config Generation
+            let nginx = `# Generated by SIGNALPLAY ProxyCraft Studio\n`;
+            if (rate) {
+                nginx += `limit_req_zone $binary_remote_addr zone=${domain.replace(/\./g, '_')}_limit:10m rate=10r/s;\n\n`;
+            }
+            nginx += `server {\n`;
+            nginx += `    listen 80;\n`;
+            nginx += `    listen [::]:80;\n`;
+            nginx += `    server_name ${domain};\n`;
+            nginx += `    return 301 https://$host$request_uri;\n`;
+            nginx += `}\n\n`;
+            nginx += `server {\n`;
+            nginx += `    listen 443 ssl;\n`;
+            if (http3) {
+                nginx += `    listen 443 ssl http3 reuseport;\n`;
+                nginx += `    add_header Alt-Svc 'h3=":443"; ma=86400';\n`;
+            }
+            nginx += `    listen [::]:443 ssl;\n`;
+            nginx += `    server_name ${domain};\n\n`;
+            nginx += `    ssl_certificate /etc/letsencrypt/live/${domain}/fullchain.pem;\n`;
+            nginx += `    ssl_certificate_key /etc/letsencrypt/live/${domain}/privkey.pem;\n`;
+            nginx += `    ssl_protocols TLSv1.2 TLSv1.3;\n\n`;
+            
+            if (sec) {
+                nginx += `    add_header X-Frame-Options "SAMEORIGIN" always;\n`;
+                nginx += `    add_header X-XSS-Protection "1; mode=block" always;\n`;
+                nginx += `    add_header X-Content-Type-Options "nosniff" always;\n`;
+                nginx += `    add_header Referrer-Policy "strict-origin-when-cross-origin" always;\n`;
+                nginx += `    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;\n\n`;
+            }
+
+            if (rate) {
+                nginx += `    limit_req zone=${domain.replace(/\./g, '_')}_limit burst=20 nodelay;\n\n`;
+            }
+
+            nginx += `    location / {\n`;
+            nginx += `        proxy_pass http://${host}:${port};\n`;
+            nginx += `        proxy_http_version 1.1;\n`;
+            if (ws) {
+                nginx += `        proxy_set_header Upgrade $http_upgrade;\n`;
+                nginx += `        proxy_set_header Connection "upgrade";\n`;
+            }
+            nginx += `        proxy_set_header Host $host;\n`;
+            nginx += `        proxy_set_header X-Real-IP $remote_addr;\n`;
+            nginx += `        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n`;
+            nginx += `        proxy_set_header X-Forwarded-Proto $scheme;\n`;
+            nginx += `    }\n`;
+            nginx += `}`;
+
+            document.getElementById('output-nginx').textContent = nginx;
+
+            // Docker Compose Generation
+            let docker = `version: '3.8'\n\nservices:\n`;
+            docker += `  nginx:\n`;
+            docker += `    image: nginx:alpine\n`;
+            docker += `    ports:\n`;
+            docker += `      - "80:80"\n`;
+            docker += `      - "443:443"\n`;
+            if (http3) {
+                docker += `      - "443:443/udp"\n`;
+            }
+            docker += `    volumes:\n`;
+            docker += `      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro\n`;
+            docker += `      - certbot-etc:/etc/letsencrypt\n`;
+            docker += `    restart: unless-stopped\n`;
+            docker += `    networks:\n`;
+            docker += `      - proxy-net\n\n`;
+            docker += `volumes:\n`;
+            docker += `  certbot-etc:\n\n`;
+            docker += `networks:\n`;
+            docker += `  proxy-net:\n`;
+            docker += `    driver: bridge`;
+
+            document.getElementById('output-docker').textContent = docker;
+
+            // Audit update
+            let score = 70;
+            let checks = [];
+            if(http3) { score += 10; checks.push({t: 'HTTP/3 QUIC Enabled', p: true}); } else { checks.push({t: 'HTTP/3 QUIC Disabled', p: false}); }
+            if(sec) { score += 15; checks.push({t: 'Zero-Trust Security Headers', p: true}); } else { checks.push({t: 'Zero-Trust Security Headers', p: false}); }
+            if(rate) { score += 5; checks.push({t: 'DDoS Rate-Limiting Protection', p: true}); } else { checks.push({t: 'DDoS Rate-Limiting Protection', p: false}); }
+            
+            document.getElementById('audit-score').textContent = `${score}/100`;
+            document.getElementById('grade-text').textContent = score > 90 ? 'A+' : 'B';
+            document.getElementById('audit-grade').textContent = score > 90 ? 'A+' : 'B';
+
+            let listHtml = '';
+            checks.forEach(c => {
+                listHtml += `<div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between text-xs">
+                    <span>${c.t}</span>
+                    <span class="${c.p ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 'text-amber-400 bg-amber-500/10 border-amber-500/20'} px-2 py-0.5 rounded border font-mono">${c.p ? 'PASSED' : 'WARNING'}</span>
+                </div>`;
+            });
+            document.getElementById('audit-list').innerHTML = listHtml;
+        }
+
+        function copyOutput() {
+            let text = currentTab === 'nginx' ? document.getElementById('output-nginx').textContent : document.getElementById('output-docker').textContent;
+            navigator.clipboard.writeText(text);
+            const label = document.getElementById('copy-label');
+            label.textContent = 'Copied!';
+            setTimeout(() => label.textContent = 'Copy Config', 2000);
+        }
+
+        function shareConfig() {
+            if(navigator.share) {
+                navigator.share({title: 'ProxyCraft Studio', url: window.location.href}).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Studio URL copied to clipboard!');
+            }
+        }
+
+        // Init
+        updateConfig();
+    </script>
+</body>
+</html>
+=== END ===
